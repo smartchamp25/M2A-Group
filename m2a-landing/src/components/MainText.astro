@@ -1,0 +1,27 @@
+---
+interface Props {
+	text: string;
+}
+
+const { text } = Astro.props;
+---
+
+<h1 class="main-text" data-split-text>{text}</h1>
+
+<style>
+	.main-text {
+		font-size: clamp(2.5rem, 8vw, 8rem);
+		font-weight: 900;
+		text-transform: uppercase;
+		letter-spacing: -0.02em;
+		line-height: 1.1;
+		color: white;
+		text-align: center;
+		padding: 0 16px;
+		word-break: keep-all;
+		white-space: pre-wrap;
+		overflow-wrap: normal;
+		min-height: 1.1em;
+		display: block;
+	}
+</style>

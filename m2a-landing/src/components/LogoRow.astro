@@ -1,0 +1,40 @@
+---
+import type { Company } from '../data/companies';
+import LogoItem from './LogoItem.astro';
+
+interface Props {
+	companies: Company[];
+}
+
+const { companies } = Astro.props;
+---
+
+<div class="logo-row">
+	{companies.map((company) => (
+		<LogoItem
+			logo={company.logo}
+			name={company.name}
+			website={company.website}
+			color={company.color}
+		/>
+	))}
+</div>
+
+<style>
+	.logo-row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: center;
+		gap: 16px;
+		width: 100%;
+		max-width: 800px;
+		padding: 0 16px;
+	}
+
+	@media (min-width: 768px) {
+		.logo-row {
+			gap: 24px;
+		}
+	}
+</style>

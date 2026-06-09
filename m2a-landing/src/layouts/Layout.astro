@@ -1,0 +1,151 @@
+---
+interface Props {
+	title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{title}</title>
+		<link rel="stylesheet" href="../styles/global.css" />
+	</head>
+	<body>
+		<slot />
+		<div class="custom-cursor" id="customCursor">
+			<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+				<path d="M5 12h14M12 5l7 7-7 7" />
+			</svg>
+		</div>
+	</body>
+</html>
+
+<style is:global>
+	* {
+		margin: 0;
+		padding: 0;
+		box-sizing: border-box;
+	}
+
+	body {
+		background-color: #0f0d0d;
+		color: #FFFFFF;
+		font-family: 'Inter', system-ui, -apple-system, sans-serif;
+		min-height: 100vh;
+		display: flex;
+		flex-direction: column;
+		overflow-x: hidden;
+	}
+
+	@media (hover: none) {
+		body {
+			cursor: auto;
+		}
+
+		.custom-cursor {
+			display: none !important;
+		}
+	}
+</style>
+
+<style>
+	.custom-cursor {
+		position: fixed;
+		top: 0;
+		left: 0;
+		width: 80px;
+		height: 80px;
+		border-radius: 50%;
+		background: rgba(255, 255, 255, 0.9);
+		border: 2px solid #fff;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		pointer-events: none;
+		opacity: 0;
+		transform: translate(-50%, -50%) scale(0.5);
+		transition: opacity 0.3s ease, transform 0.3s ease, background 0.3s ease,
+			border-color 0.3s ease;
+		z-index: 9999;
+		box-shadow: 0 4px 20px rgba(255, 255, 255, 0.3);
+	}
+
+	.custom-cursor.visible {
+		opacity: 1;
+		transform: translate(-50%, -50%) scale(1);
+	}
+
+	.custom-cursor.hovering {
+		background: #fff;
+		border-color: #fff;
+		transform: translate(-50%, -50%) scale(1.2);
+		box-shadow: 0 6px 30px rgba(255, 255, 255, 0.5);
+	}
+
+	.custom-cursor svg {
+		width: 40px;
+		height: 40px;
+		color: #000;
+		transform: rotate(-45deg);
+		transition: transform 0.3s ease, color 0.3s ease;
+	}
+
+	.custom-cursor.hovering svg {
+		transform: rotate(0deg);
+		color: #000;
+	}
+</style>
+
+<script>
+	const cursor = document.getElementById('customCursor') as HTMLElement;
+
+	if (cursor && window.matchMedia('(hover: hover)').matches) {
+		let mouseX = 0;
+		let mouseY = 0;
+		let cursorX = 0;
+		let cursorY = 0;
+		let isHoveringLogo = false;
+
+		// Track mouse position
+		document.addEventListener('mousemove', (e) => {
+			mouseX = e.clientX;
+			mouseY = e.clientY;
+		});
+
+		// Smooth cursor animation
+		const updateCursor = () => {
+			// Lerp for smooth movement
+			const speed = 0.15;
+			cursorX += (mouseX - cursorX) * speed;
+			cursorY += (mouseY - cursorY) * speed;
+
+			cursor.style.left = `${cursorX}px`;
+			cursor.style.top = `${cursorY}px`;
+
+			requestAnimationFrame(updateCursor);
+		};
+
+		updateCursor();
+
+		// Add hover effect to logo items
+		const logoItems = document.querySelectorAll('[data-logo-item]');
+		logoItems.forEach((item) => {
+			item.addEventListener('mouseenter', () => {
+				isHoveringLogo = true;
+				cursor.classList.add('visible', 'hovering');
+			});
+
+			item.addEventListener('mouseleave', () => {
+				isHoveringLogo = false;
+				cursor.classList.remove('visible', 'hovering');
+			});
+		});
+	}
+</script>

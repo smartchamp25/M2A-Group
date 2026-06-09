@@ -1,0 +1,58 @@
+---
+interface Props {
+	logo: string;
+	name: string;
+	website: string;
+	color: string;
+}
+
+const { logo, name, website, color } = Astro.props;
+---
+
+<a
+	href={website}
+	target="_blank"
+	rel="noopener noreferrer"
+	class="logo-item"
+	data-logo-item
+	data-company-name={name}
+	data-company-color={color}
+	aria-label={`Visit ${name} website`}
+>
+	<img src={logo} alt={name} class="logo-image" />
+</a>
+
+<style>
+	.logo-item {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 60px;
+		height: 60px;
+		padding: 8px;
+		background: rgba(255, 255, 255, 0.05);
+		border-radius: 8px;
+		transition: none; /* GSAP handles transitions */
+		text-decoration: none;
+		cursor: pointer;
+	}
+
+	@media (min-width: 768px) {
+		.logo-item {
+			width: 80px;
+			height: 80px;
+		}
+	}
+
+	.logo-image {
+		width: 100%;
+		height: 100%;
+		object-fit: contain;
+		display: block;
+	}
+
+	.logo-item:hover {
+		background: rgba(255, 255, 255, 0.1);
+		cursor: none;
+	}
+</style>

@@ -1,0 +1,70 @@
+---
+import Layout from '../layouts/Layout.astro';
+import LogoRow from '../components/LogoRow.astro';
+import MainText from '../components/MainText.astro';
+import { companies } from '../data/companies';
+---
+
+<Layout title="M2A Group">
+	<main class="landing-page">
+		<div class="logo-section">
+			<LogoRow companies={companies} />
+		</div>
+
+		<div class="main-text-section">
+			<MainText text="M2A Group" />
+		</div>
+	</main>
+</Layout>
+
+<script>
+	import { initAnimations } from '../scripts/animations';
+
+	// Initialize animations when DOM is ready
+	initAnimations();
+</script>
+
+<style>
+	.landing-page {
+		min-height: 100vh;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 4rem;
+		padding: 2rem 0;
+	}
+
+	.logo-section {
+		width: 100%;
+		max-width: 800px;
+	}
+
+	.main-text-section {
+		text-align: center;
+		width: 100%;
+		max-width: 1200px;
+		min-height: 280px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+	@media (min-width: 768px) {
+		.main-text-section {
+			min-height: 320px;
+		}
+	}
+
+	@media (min-width: 1024px) {
+		.main-text-section {
+			min-height: 360px;
+		}
+	}
+
+	@media (min-width: 768px) {
+		.landing-page {
+			gap: 6rem;
+		}
+	}
+</style>
